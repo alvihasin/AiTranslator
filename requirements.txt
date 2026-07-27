@@ -1,0 +1,4 @@
+flask>=2.0
+transformers>=4.30.0
+sentencepiece
+torch>=1.10

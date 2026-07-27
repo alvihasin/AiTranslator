@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Translator</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <div class="logo-icon">🌐</div>
+        <h1>AI Translator</h1>
+        <p class="subtitle">Powered by intelligent translation</p>
+      </header>
+
+      <form method="post" class="translator-form">
+        <div class="languages-row">
+          <div class="input-group">
+            <label for="src">Source Language</label>
+            <input type="text" id="src" name="src" value="{{ src or 'en' }}" placeholder="e.g., en" />
+          </div>
+          
+          <div class="input-group">
+            <label for="tgt">Target Language</label>
+            <input type="text" id="tgt" name="tgt" value="{{ tgt or 'fr' }}" placeholder="e.g., fr" />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="text">Text to Translate</label>
+          <textarea id="text" name="text" rows="5" placeholder="Type or paste your text here...">{{ text or '' }}</textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Translate Text</span>
+          <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </form>
+
+      {% if result is not none %}
+      <div class="result-card">
+        <h2>Translation Result</h2>
+        <div class="result-content">
+          <p>{{ result }}</p>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
